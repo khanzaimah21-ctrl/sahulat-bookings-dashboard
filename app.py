@@ -81,4 +81,5 @@ for area, coords in area_coords.items():
         fill=True
     ).add_to(m)
 
-st_folium(m, width=700, height=400)
+st_folium(m, width=1200, height=600, use_container_width=True)
+
