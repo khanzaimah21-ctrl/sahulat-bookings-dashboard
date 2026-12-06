@@ -15,15 +15,15 @@ q3 = df[price_col].quantile(0.75)
 iqr = q3 - q1
 df = df[(df[price_col] >= q1 - 1.5*iqr) & (df[price_col] <= q3 + 1.5*iqr)]
 df = df.drop_duplicates()
-
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Total Bookings", len(df))
-c2.metric("Total Areas", df['area'].nunique())
-c3.metric("Avg Price (PKR)", round(df[price_col].mean(), 0))
-c4.metric("Median Price (PKR)", round(df[price_col].median(), 0))
-
 areas = st.multiselect("Area Filter:", df['area'].unique(), default=df['area'].unique())
 df2 = df[df['area'].isin(areas)]
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Total Bookings", len(df2))
+c2.metric("Total Areas", df2['area'].nunique())
+c3.metric("Avg Price (PKR)", round(df2[price_col].mean(), 0))
+c4.metric("Median Price (PKR)", round(df2[price_col].median(), 0))
+
+
 
 st.subheader("Cleaned Data Preview")
 st.dataframe(df2.head(15), use_container_width=True)
