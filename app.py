@@ -51,7 +51,7 @@ ax3.set_ylabel("Bookings")
 plt.xticks(rotation=30)
 st.pyplot(fig3)
 
-Median price {int(df2[price_col].median())} PKR
+st.success(f"Insights: {len(df2)} total bookings. Top area: {top_area} ({top_count} bookings). Median price {int(df2[price_col].median())} PKR, peak month: {peak_month}.")
 
 import folium
 from streamlit_folium import st_folium
