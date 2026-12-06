@@ -20,8 +20,8 @@ df2 = df[df['area'].isin(areas)]
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Total Bookings", len(df2))
 c2.metric("Total Areas", df2['area'].nunique())
-c3.metric("Avg Price (PKR)", round(df2[price_col].mean(), 0))
-c4.metric("Median Price (PKR)", round(df2[price_col].median(), 0))
+c3.metric("Avg Price (PKR)", int(df2[price_col].mean()))
+c4.metric("Median Price (PKR)", int(df2[price_col].median()))
 
 
 
@@ -51,7 +51,7 @@ ax3.set_ylabel("Bookings")
 plt.xticks(rotation=30)
 st.pyplot(fig3)
 
-st.success(f"Insights: {df2['area'].value_counts().index[0]} me sab se zyada bookings. Median price {round(df2[price_col].median(),0)} PKR hai, jo average se zyada reliable hai.")
+Median price {int(df2[price_col].median())}
 import folium
 from streamlit_folium import st_folium
 
