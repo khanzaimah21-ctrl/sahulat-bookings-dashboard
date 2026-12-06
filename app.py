@@ -51,7 +51,8 @@ ax3.set_ylabel("Bookings")
 plt.xticks(rotation=30)
 st.pyplot(fig3)
 
-Median price {int(df2[price_col].median())}
+Median price {int(df2[price_col].median())} PKR
+
 import folium
 from streamlit_folium import st_folium
 
