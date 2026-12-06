@@ -52,3 +52,33 @@ plt.xticks(rotation=30)
 st.pyplot(fig3)
 
 st.success(f"Insights: {df2['area'].value_counts().index[0]} me sab se zyada bookings. Median price {round(df2[price_col].median(),0)} PKR hai, jo average se zyada reliable hai.")
+import folium
+from streamlit_folium import st_folium
+
+# Karachi Areas ke Lat/Long
+area_coords = {
+    "Clifton": [24.8138, 67.0300],
+    "DHA": [24.8000, 67.0600],
+    "Korangi": [24.8500, 67.0900],
+    "Gulshan-e-Iqbal": [24.9260, 67.0990],
+    "Gulistan-e-Jauhar": [24.9200, 67.1200],
+    "Nazimabad": [24.9200, 67.0300],
+    "Malir": [24.9000, 67.2000],
+    "Saddar": [24.8600, 67.0000],
+    "PECHS": [24.8700, 67.0500]
+}
+
+st.subheader("📍 Live Bookings Map")
+m = folium.Map(location=[24.8607, 67.0011], zoom_start=11)
+
+for area, coords in area_coords.items():
+    count = len(df[df['area'] == area])
+    folium.CircleMarker(
+        location=coords,
+        radius=8,
+        popup=f"{area}: {count} Bookings",
+        color="blue",
+        fill=True
+    ).add_to(m)
+
+st_folium(m, width=700, height=400)
